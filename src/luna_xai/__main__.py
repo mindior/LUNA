@@ -16,9 +16,10 @@ from __future__ import annotations
 import argparse
 import sys
 from typing import Optional
+from importlib.metadata import version
 
-# Centralized version string (to be kept in sync with the package)
-LUNA_VERSION = "1.0.0"
+# Retrieve version from installed package metadata
+LUNA_VERSION = version("luna-xai")
 
 
 def main(argv: Optional[list[str]] = None) -> None:

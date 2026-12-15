@@ -27,7 +27,7 @@ class DummyDataInterface:
     """Minimal interface for explainers/tabular domain."""
     def transform_input(self, df: pd.DataFrame):
         # Here we assume that the data is already in the model space.
-        return df.values
+        return df.copy()
 
 
 class DummyNeighborFinder:

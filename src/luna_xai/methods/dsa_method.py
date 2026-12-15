@@ -55,8 +55,8 @@ class DSAMethod(BaseMethod):
     # ------------------------------------------------------------------
     def __init__(
         self,
-        n_neighbors: int = 7,
-        n_samples: int = 1000,
+        n_neighbors: int = 5,
+        n_samples: int = 750,
         sampler: str = "lhs",
         seed: Optional[int] = None,
         debug: bool = False,
@@ -127,7 +127,12 @@ class DSAMethod(BaseMethod):
             if hasattr(X_input, "toarray"):
                 X_input = X_input.toarray()
 
-            X_input = np.asarray(X_input, dtype=np.float32, order="C")
+            if isinstance(X_input, pd.DataFrame):
+                X_input = X_input.astype(np.float32)
+            else:
+                X_input = np.asarray(
+                X_input, dtype=np.float32, order="C"
+            )
 
             proba = model.predict_proba(X_input)
 

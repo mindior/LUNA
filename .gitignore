@@ -1,10 +1,11 @@
-# Compiled files
+# Python compiled files
 __pycache__/
 *.py[cod]
 *.so
 
 # Virtual environments
 .venv/
+.venv-*/
 env/
 venv/
 
@@ -12,14 +13,42 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
+Desktop.ini
 
 # Test & coverage outputs
 reports/
 .coverage
+.coverage.*
 htmlcov/
+.pytest_cache/
 *.log
 
-# Build / dist artifacts
+# Static analysis caches
+.mypy_cache/
+.ruff_cache/
+
+# Build / distribution artifacts
 build/
 dist/
 *.egg-info/
+.eggs/
+
+# Backup files
+*.bak
+*.tmp
+*.old
+
+# Temporary dependency snapshots
+requirements-before-update.txt
+
+# Local release scripts
+/release.ps1
+/.release.ps1*.txt
+
+# Local environment variables
+.env
+.env.local
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

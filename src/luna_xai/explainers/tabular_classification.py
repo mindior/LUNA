@@ -99,7 +99,12 @@ class TabularClassificationExplainer(LunaExplainer):
         if hasattr(instance_input, "toarray"):
             instance_input = instance_input.toarray()
 
-        instance_input = np.asarray(instance_input, dtype=np.float32, order="C")
+        if isinstance(instance_input, pd.DataFrame):
+            instance_input = instance_input.astype(np.float32)
+        else:
+            instance_input = np.asarray(
+                instance_input, dtype=np.float32, order="C"
+            )
 
         model = getattr(self.domain, "model", None)
         if model is None or not hasattr(model, "predict_proba"):

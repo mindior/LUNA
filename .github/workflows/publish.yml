@@ -28,7 +28,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e .
-          python -m pip install pytest build twine
+          python -m pip install "pytest>=8.0,<9" "pytest-cov>=5.0,<6" build twine
 
       - name: Run automated tests
         run: python -m pytest tests/ -v

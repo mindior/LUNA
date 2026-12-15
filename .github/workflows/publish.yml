@@ -45,13 +45,13 @@ jobs:
 
       - name: Verify version matches Git tag
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
           python - <<'PY'
           import os
           from importlib.metadata import version
 
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          tag = os.environ["RELEASE_TAG"]
           package_version = version("luna-xai")
 
           if tag != f"v{package_version}":

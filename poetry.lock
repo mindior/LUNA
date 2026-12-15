@@ -3125,4 +3125,4 @@ bracex = ">=3.3"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.13"
-content-hash = "812be1c1f19b27623309d5de57d27378cc5962cc6a0f52b74698df4e7ffe3c25"
+content-hash = "99b92a39db1f3734860f850e48817d8072e57eb8b0187251e3b95ce3fa606f7e"

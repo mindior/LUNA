@@ -1,21 +1,22 @@
-[tool.poetry]
+[project]
 name = "luna-xai"
 version = "0.2.0"
 description = "LUNA — Local Understanding through Neighborhood Analysis"
-maintainers = [
-    "Marcelo I. Reis <mindior@gmail.com>"
-    ]
-authors = [
-    "Marcelo I. Reis <mindior@gmail.com>",  
-    "Paulo Cortez <pcortez@dsi.uminho.pt>", 
-    "João N.C. Gonçalves <jngoncalves@ucp.pt>", 
-    "M. Sameiro Carvalho <sameiro@dps.uminho.pt>"
-    ]
-license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/mindior/LUNA"
-repository = "https://github.com/mindior/LUNA"
-documentation = "https://mindior.github.io/LUNA/"
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+
+authors = [
+    { name = "Marcelo I. Reis", email = "mindior@gmail.com" },
+    { name = "Paulo Cortez", email = "pcortez@dsi.uminho.pt" },
+    { name = "João N.C. Gonçalves", email = "jngoncalves@ucp.pt" },
+    { name = "M. Sameiro Carvalho", email = "sameiro@dps.uminho.pt" }
+]
+
+maintainers = [
+    { name = "Marcelo I. Reis", email = "mindior@gmail.com" }
+]
+
 keywords = [
     "explainable ai",
     "xai",
@@ -29,42 +30,61 @@ keywords = [
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Information Analysis"
 ]
 
-packages = [{ include = "luna_xai", from = "src" }]
+dependencies = [
+    # Core stack
+    "numpy>=2.0,<3.0",
+    "pandas>=2.1.0,<3.0.0",
+    "scikit-learn>=1.4.0,<2.0.0",
+    "scipy>=1.11.0,<2.0.0",
 
-[tool.poetry.dependencies]
-python = ">=3.11,<3.13"
+    # Neighborhood model
+    "hnswlib>=0.8.0,<0.9.0",
 
-# Core stack
-numpy = ">=2.0,<3.0"
-pandas = "^2.1.0"
-scikit-learn = "^1.4.0"
-scipy = "^1.11.0"
+    # Parquet support
+    "pyarrow>=26.0,<27.0",
 
-# Neighborhood model
-hnswlib = "^0.8.0"
+    # Visualization
+    "matplotlib>=3.8.0,<4.0.0",
 
-# Parquet support
-pyarrow = ">=26.0,<27.0"
+    # Excel IO
+    "openpyxl>=3.1.0,<4.0.0",
 
-# Visualization
-matplotlib = "^3.8.0"
+    # Utility
+    "joblib>=1.3.0,<2.0.0",
+    "tqdm>=4.0.0,<5.0.0",
+    "cane>=2.4,<3.0"
+]
 
-# Excel IO
-openpyxl = "^3.1.0"
+[project.urls]
+Homepage = "https://github.com/mindior/LUNA"
+Repository = "https://github.com/mindior/LUNA"
+Documentation = "https://mindior.github.io/LUNA/"
+Issues = "https://github.com/mindior/LUNA/issues"
 
-# Utility
-joblib = "^1.3.0"
-tqdm = "^4.0.0"
-cane = "^2.4"
+[project.scripts]
+luna-xai = "luna_xai.__main__:main"
+
+[tool.poetry]
+packages = [
+    { include = "luna_xai", from = "src" }
+]
+
+# Exclude generated experimental artifacts from distributions
+exclude = [
+    "src/luna_xai/demos/results_classification/**",
+    "src/luna_xai/demos/results_regression/**",
+    "src/luna_xai/demos/saved_domain_classification/**",
+    "src/luna_xai/demos/saved_domain_regression/**",
+    "src/luna_xai/demos/files/**",
+    "**/.ipynb_checkpoints/**"
+]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0.0"
@@ -73,7 +93,7 @@ mypy = "^1.10.0"
 black = "^24.3.0"
 ruff = "^0.5.0"
 
-# Docs
+# Documentation
 mkdocs = "1.6.0"
 mkdocs-material = "9.5.40"
 mkdocstrings = { extras = ["python"], version = "0.26.1" }
@@ -81,18 +101,17 @@ mkdocs-autorefs = "1.2.0"
 mkdocs-awesome-pages-plugin = "2.9.2"
 griffe = "0.48.0"
 
-[tool.poetry.scripts]
-luna-xai = "luna_xai.__main__:main"
-
 [tool.black]
 line-length = 88
 target-version = ["py311"]
 
 [tool.ruff]
-select = ["E", "F", "I"]
-ignore = ["E501"]
 line-length = 88
 target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 minversion = "7.0"
@@ -105,5 +124,5 @@ markers = [
 ]
 
 [build-system]
-requires = ["poetry-core>=1.7.0"]
+requires = ["poetry-core>=2.2.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
